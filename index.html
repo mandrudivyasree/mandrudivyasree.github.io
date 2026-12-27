@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Divya Sree Mandru — Cloud AI/ML SME &amp; Agentic AI Engineer</title>
-  <meta name="description" content="Portfolio of Divya Sree Mandru — Google Cloud–certified AI/ML Engineer and Subject Matter Expert (SME) specializing in Vertex AI, Gemini, Dialogflow CX, Google ADK, and enterprise cloud troubleshooting.">
+  <meta name="description" content="Portfolio of Divya Sree Mandru — Google Cloud–certified AI/ML Engineer, Generative AI Leader, and Subject Matter Expert (SME) specializing in Vertex AI, Gemini, Dialogflow CX, Google ADK, and enterprise cloud solutions.">
   <meta property="og:title" content="Divya Sree Mandru — Cloud AI/ML SME &amp; Agentic AI Engineer">
-  <meta property="og:description" content="Google Associate Cloud Engineer &amp; Gemini Certified. Building autonomous GCP agents (JORO, Gemex, Zarvis) and resolving enterprise AI/ML production systems.">
+  <meta property="og:description" content="Google Associate Cloud Engineer &amp; Generative AI Leader. Building autonomous GCP agents (JORO, Gemex, Zarvis) and resolving enterprise AI/ML systems.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,12 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Interactive Zero-Gravity Molecular Field (cursor-repelled particles + subtle bonds) -->
+  <canvas id="molecule-canvas" class="molecule-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -34,7 +40,11 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch color theme" aria-pressed="false">
+        <button type="button" id="motion-toggle" class="icon-btn icon-btn-text" aria-pressed="false" title="Pause or resume motion animations">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M14.2 9.8 17.5 6.5M6.5 17.5l3.3-3.3"/></svg>
+          <span class="motion-label">Pause motion</span>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Dark theme" aria-pressed="false">
           <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -46,24 +56,45 @@
   <main id="main-content" tabindex="-1">
     <!-- ==================== HERO ==================== -->
     <section id="top" class="hero section">
-      <div class="container">
-        <p class="eyebrow">Google Cloud AI/ML Subject Matter Expert &middot; Hyderabad, India</p>
-        <h1 class="hero-title">Debugging production AI/ML systems and shipping agents that eliminate toil.</h1>
-        <p class="hero-lead">
-          I'm <strong>Divya Sree Mandru</strong> — a Google Associate Cloud Engineer and Gemini-certified
-          <strong>Cloud AI/ML SME &amp; Programmer Analyst</strong> at Cognizant. I investigate high-priority
-          enterprise incidents across Vertex AI, Gemini, Dialogflow CX, and Search, and build autonomous agents
-          and workflow tools using Python, Google ADK, Cloud Run, and Workspace Flows.
-        </p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Google Cloud AI/ML Subject Matter Expert &middot; Hyderabad, India</p>
+          <h1 class="hero-title reveal">
+            Debugging production AI/ML systems and shipping agents that eliminate toil.
+          </h1>
+          <p class="hero-lead reveal">
+            I'm <strong>Divya Sree Mandru</strong> — a Google Associate Cloud Engineer, <strong>Generative AI Leader</strong>, and Gemini-certified
+            <strong>Cloud AI/ML SME &amp; Programmer Analyst</strong> at Cognizant. I resolve high-priority
+            enterprise incidents across Vertex AI, Gemini, Dialogflow CX, and Search, document technical blockers
+            for Product &amp; Engineering, and build autonomous agents and workflow tools using Python, Google ADK, Cloud Run, and Workspace Flows.
+          </p>
 
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">Explore Agent Architectures</a>
-          <a href="Divya_Sree_Mandru_Google_Cloud_Resume.pdf" class="btn btn-secondary" download>Download Resume (PDF)</a>
-          <a href="https://www.linkedin.com/in/divyasreemandru/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/mandrudivyasree" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <div class="hero-cta reveal">
+            <a href="#projects" class="btn btn-primary">Explore Agent Architectures</a>
+            <a href="Divya_Sree_Mandru_Google_Cloud_Resume.pdf" class="btn btn-secondary" download>Download Resume (PDF)</a>
+            <a href="https://www.linkedin.com/in/divyasreemandru/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/mandrudivyasree" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
 
-        <dl class="metrics-strip" aria-label="Career highlights">
+        <!-- Scroll & Pointer-Reactive Zero-Gravity Orbital Graphic -->
+        <div class="orbit-stage" id="orbit-stage" aria-hidden="true">
+          <div class="orbit-ring orbit-ring-outer" data-parallax="0.18"></div>
+          <div class="orbit-ring orbit-ring-mid" data-parallax="-0.14"></div>
+          <div class="orbit-core">
+            <span class="orbit-core-label">GCP AI/ML</span>
+            <span class="orbit-core-sub">Zero-Toil Agents</span>
+          </div>
+          <div class="orbit-node node-1" data-float-speed="1.1">Vertex AI</div>
+          <div class="orbit-node node-2" data-float-speed="0.85">Gemini</div>
+          <div class="orbit-node node-3" data-float-speed="1.3">Google ADK</div>
+          <div class="orbit-node node-4" data-float-speed="0.95">Dialogflow CX</div>
+          <div class="orbit-node node-5" data-float-speed="1.2">Cloud Run</div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="metrics-strip reveal" aria-label="Career highlights">
           <div class="metric-item">
             <dt>AI/ML SME Progression</dt>
             <dd>18 mos</dd>
@@ -73,8 +104,8 @@
             <dd>40+</dd>
           </div>
           <div class="metric-item">
-            <dt>Google Cloud &amp; Gemini Certs</dt>
-            <dd>3 Core</dd>
+            <dt>Google Cloud &amp; GenAI Certs</dt>
+            <dd>4 Core</dd>
           </div>
           <div class="metric-item">
             <dt>Shipped AI Agents &amp; Tools</dt>
@@ -84,10 +115,29 @@
       </div>
     </section>
 
+    <!-- ==================== SCROLL-DRIVEN GRAPHIC BAND ==================== -->
+    <section class="kinetic-band" id="kinetic-band" aria-label="Architecture workflow overview">
+      <div class="container kinetic-inner">
+        <p class="eyebrow">How I Work — Scroll-Driven Loop</p>
+        <div class="kinetic-track" id="kinetic-track" aria-hidden="true">
+          <div class="kinetic-pill" data-step="0"><span>01</span> Observe Telemetry</div>
+          <div class="kinetic-connector"></div>
+          <div class="kinetic-pill" data-step="1"><span>02</span> Isolate Root Cause</div>
+          <div class="kinetic-connector"></div>
+          <div class="kinetic-pill" data-step="2"><span>03</span> Partner with Eng</div>
+          <div class="kinetic-connector"></div>
+          <div class="kinetic-pill" data-step="3"><span>04</span> Prototype &amp; Automate</div>
+          <div class="kinetic-connector"></div>
+          <div class="kinetic-pill" data-step="4"><span>05</span> Scale to Team</div>
+        </div>
+        <p class="sr-only">Five-step workflow: Observe Telemetry, Isolate Root Cause, Partner with Engineering, Prototype and Automate, Scale to Team.</p>
+      </div>
+    </section>
+
     <!-- ==================== PROJECTS ==================== -->
     <section id="projects" class="section section-tinted" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="eyebrow">Architecture &amp; Engineering Case Studies</p>
             <h2 id="projects-heading">Selected AI Agents &amp; Cloud Systems</h2>
@@ -104,7 +154,7 @@
 
         <div class="project-grid" id="project-grid">
           <!-- Project 1: JORO -->
-          <article class="card project-card" data-category="agentic">
+          <article class="card project-card reveal" data-category="agentic">
             <div class="card-top">
               <span class="tag">Agentic AI &middot; Hackathon</span>
               <span class="date-label">Aug 2026</span>
@@ -138,7 +188,7 @@
           </article>
 
           <!-- Project 2: Gemex -->
-          <article class="card project-card" data-category="conversational">
+          <article class="card project-card reveal" data-category="conversational">
             <div class="card-top">
               <span class="tag">Conversational AI</span>
               <span class="date-label">Feb – Mar 2026</span>
@@ -155,7 +205,7 @@
             <ul class="stack-list" aria-label="Technology stack">
               <li>Dialogflow CX</li>
               <li>Google Cloud Run</li>
-              <li>GCP</li>
+              <li>REST APIs</li>
               <li>State Machine Design</li>
             </ul>
             <div class="card-actions">
@@ -164,7 +214,7 @@
           </article>
 
           <!-- Project 3: Zarvis -->
-          <article class="card project-card" data-category="agentic automation">
+          <article class="card project-card reveal" data-category="agentic automation">
             <div class="card-top">
               <span class="tag">Agentic AI &middot; Workspace Flows</span>
               <span class="date-label">2026</span>
@@ -191,7 +241,7 @@
           </article>
 
           <!-- Project 4: AI Case Consultation Assistant -->
-          <article class="card project-card" data-category="agentic conversational">
+          <article class="card project-card reveal" data-category="agentic conversational">
             <div class="card-top">
               <span class="tag">Enterprise RAG &middot; Production Tooling</span>
               <span class="date-label">2026</span>
@@ -217,7 +267,7 @@
           </article>
 
           <!-- Project 5: Support Workflow Suite -->
-          <article class="card project-card" data-category="automation">
+          <article class="card project-card reveal" data-category="automation">
             <div class="card-top">
               <span class="tag">Developer &amp; Support Productivity</span>
               <span class="date-label">2026</span>
@@ -240,7 +290,7 @@
           </article>
 
           <!-- Project 6: EEE Capstone -->
-          <article class="card project-card" data-category="automation">
+          <article class="card project-card reveal" data-category="automation">
             <div class="card-top">
               <span class="tag">Control Systems &middot; Research Capstone</span>
               <span class="date-label">2025</span>
@@ -267,7 +317,7 @@
     <!-- ==================== INTERACTIVE ZARVIS SIMULATOR ==================== -->
     <section id="zarvis-lab" class="section" aria-labelledby="zarvis-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="eyebrow">Interactive Agent Logic Demo</p>
             <h2 id="zarvis-heading">Test Zarvis's Decision Engine Live</h2>
@@ -279,7 +329,7 @@
           </div>
         </div>
 
-        <div class="sim-layout">
+        <div class="sim-layout reveal">
           <div class="sim-controls card">
             <h3>1. Choose Scenario</h3>
             <div class="sim-group">
@@ -335,7 +385,7 @@
     <!-- ==================== EXPERIENCE & TIMELINE ==================== -->
     <section id="experience" class="section section-tinted" aria-labelledby="experience-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="eyebrow">Career Trajectory</p>
             <h2 id="experience-heading">From EEE Top Honors to Google Cloud AI/ML SME</h2>
@@ -343,7 +393,7 @@
         </div>
 
         <ol class="timeline">
-          <li class="timeline-item">
+          <li class="timeline-item reveal">
             <div class="timeline-meta">
               <span class="timeline-date">Jul 2026 – Present</span>
               <span class="timeline-loc">Cognizant &middot; Hyderabad</span>
@@ -352,14 +402,14 @@
               <h3>Programmer Analyst | Cloud Engineer &amp; AI/ML SME</h3>
               <p class="role-sub">Elevated to permanent AI/ML Subject Matter Expert (SME) in Dec 2026 &middot; Best Performing TSR Award</p>
               <ul class="bullet-list">
-                <li>Mentor a pod of Cloud Support engineers, review escalations and customer updates, and protect SLA and quality bars (5/5 customer satisfaction on initial SME escalations; 98/100 IQA score).</li>
-                <li>Investigated and resolved 40+ P0–P2 enterprise AI/ML escalations across Vertex AI, Gemini model serving, Dialogflow CX, Vertex AI Search, and Document AI through log correlation, burst analysis, and engineering collaboration.</li>
+                <li>Mentor support engineers on structured troubleshooting, review technical customer communications, and lead live customer calls to clarify deployment topologies, drive adoption, and unblock production workloads.</li>
+                <li>Investigated and resolved 40+ P0–P2 enterprise AI/ML escalations across Vertex AI, Gemini serving, Dialogflow CX, Vertex AI Search, Document AI, and web/networking layers (HTTPS, APIs, DNS)—documenting technical blockers for Product &amp; Engineering prioritization.</li>
                 <li>Built and shipped internal AI and productivity tooling: an AI Case Consultation Assistant (9/10 pilot rating), Zarvis Chat assistant, browser Page Mod Kits, and automated operational Chat cards.</li>
               </ul>
             </div>
           </li>
 
-          <li class="timeline-item">
+          <li class="timeline-item reveal">
             <div class="timeline-meta">
               <span class="timeline-date">Jul 2025 – Jul 2026</span>
               <span class="timeline-loc">Cognizant &middot; Hyderabad</span>
@@ -367,13 +417,13 @@
             <div class="timeline-body">
               <h3>Programmer Analyst Trainee — Google Cloud Support</h3>
               <ul class="bullet-list">
-                <li>Diagnosed and resolved enterprise GCP issues across AI/ML services, Compute Engine, IAM/access control, Cloud Networking, Storage, and VM migrations using Terraform, Linux, and Windows Server.</li>
-                <li>Completed all 10 AI/ML technical learning journeys and earned Google Associate Cloud Engineer plus Gemini Enterprise credentials.</li>
+                <li>Diagnosed and resolved enterprise GCP issues across AI/ML services, Compute Engine, IAM/access control, Cloud Networking (DNS, routing), Storage, and VM migrations using Terraform, Linux, and Windows Server.</li>
+                <li>Completed all 10 AI/ML technical learning journeys and earned core Google Cloud &amp; Generative AI certifications.</li>
               </ul>
             </div>
           </li>
 
-          <li class="timeline-item">
+          <li class="timeline-item reveal">
             <div class="timeline-meta">
               <span class="timeline-date">Feb 2025 – Jul 2025</span>
               <span class="timeline-loc">Cognizant &middot; Coimbatore</span>
@@ -381,12 +431,12 @@
             <div class="timeline-body">
               <h3>Google Cloud Platform Intern</h3>
               <ul class="bullet-list">
-                <li>Completed intensive hands-on training across GCP core infrastructure, IAM security, scaling and automation, Linux/Windows administration, and structured cloud troubleshooting.</li>
+                <li>Completed intensive hands-on training across cloud-native GCP architecture, IAM security, scaling and automation, Linux/Windows administration, and structured cloud troubleshooting.</li>
               </ul>
             </div>
           </li>
 
-          <li class="timeline-item">
+          <li class="timeline-item reveal">
             <div class="timeline-meta">
               <span class="timeline-date">2021 – 2025</span>
               <span class="timeline-loc">VVIT &middot; Andhra Pradesh</span>
@@ -405,7 +455,7 @@
     <!-- ==================== CERTIFICATIONS & SKILLS ==================== -->
     <section id="certifications" class="section" aria-labelledby="certs-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="eyebrow">Verified Credentials &amp; Capabilities</p>
             <h2 id="certs-heading">Google Cloud Certifications &amp; Technical Stack</h2>
@@ -413,45 +463,45 @@
         </div>
 
         <div class="certs-grid">
-          <article class="card cert-card">
+          <article class="card cert-card reveal">
             <p class="cert-issuer">Google Cloud &middot; Feb 2026 – Feb 2029</p>
             <h3>Associate Cloud Engineer</h3>
             <p class="cert-id">Credential ID: <code>8459eaaa4c2842dea099bc0efff4abaa</code></p>
           </article>
 
-          <article class="card cert-card">
-            <p class="cert-issuer">Google Cloud &middot; 2026</p>
-            <h3>Gemini Enterprise Deployment</h3>
-            <p class="cert-id">Enterprise deployment, governance, and production AI rollout</p>
+          <article class="card cert-card reveal">
+            <p class="cert-issuer">Google Cloud Skills &middot; 2026</p>
+            <h3>Generative AI Leader</h3>
+            <p class="cert-id">Generative AI strategy, architecture, and enterprise Google Cloud adoption</p>
           </article>
 
-          <article class="card cert-card">
+          <article class="card cert-card reveal">
             <p class="cert-issuer">Google Cloud &middot; 2026</p>
-            <h3>Gemini Enterprise Agent Development</h3>
-            <p class="cert-id">Agent design, grounded search, and workflow orchestration</p>
+            <h3>Gemini Enterprise Deployment &amp; Agent Development</h3>
+            <p class="cert-id">Enterprise deployment, governance, grounded search, and agent orchestration</p>
           </article>
 
-          <article class="card cert-card">
+          <article class="card cert-card reveal">
             <p class="cert-issuer">Google Cloud &amp; Industry Credentials</p>
             <h3>Additional Verified Badges</h3>
             <p class="cert-id">Vertex AI Search for Commerce &middot; Elastic Cloud Infrastructure (ID: 19924416) &middot; AWS Cloud Practitioner Essentials</p>
           </article>
         </div>
 
-        <div class="skills-panel card">
+        <div class="skills-panel card reveal">
           <h3>Core Technical Stack</h3>
           <div class="skills-columns">
             <div>
-              <h4>Google Cloud &amp; AI/ML</h4>
-              <p>Vertex AI (Training, Online Prediction, Pipelines, Vector Search, Model Registry), Gemini Models, Dialogflow CX, Vertex AI Search, Document AI, Cloud Run, Compute Engine, Cloud Monitoring, Cloud Logging, IAM, Networking</p>
+              <h4>GCP &amp; Cloud Concepts</h4>
+              <p>Vertex AI (Training, Online Prediction, Pipelines, Vector Search, Model Registry), Gemini Models, Dialogflow CX, Vertex AI Search, Document AI, Cloud Run, Compute Engine, Cloud Monitoring, Cloud Logging, IAM, Cloud Networking; AI/ML, PaaS, SaaS, IaaS, Distributed Systems</p>
             </div>
             <div>
-              <h4>Agentic AI &amp; Automation</h4>
-              <p>Google Agent Development Kit (ADK), Grounded RAG / Structured Datastores, Google Chat Apps, Google Workspace Flows, Apps Script, Chrome User Scripts / Browser Extensions</p>
+              <h4>Web, APIs &amp; Agentic AI</h4>
+              <p>REST APIs, HTTPS, JavaScript, DNS &amp; TCP/IP Troubleshooting, Google Agent Development Kit (ADK), Grounded RAG, Google Chat Apps, Google Workspace Flows, Apps Script, Chrome User Scripts / Browser Extensions</p>
             </div>
             <div>
               <h4>Languages &amp; Infrastructure</h4>
-              <p>Python, FastAPI, Java, C, C++, JavaScript, SQL (MySQL), HTML/CSS, Terraform, Linux, Windows Server, Git, Power BI, MATLAB</p>
+              <p>Python, FastAPI, Java, C, C++, SQL (MySQL), HTML/CSS, Terraform, Linux, Windows Server, Git, Power BI, MATLAB</p>
             </div>
           </div>
         </div>
@@ -461,7 +511,7 @@
     <!-- ==================== COMMUNITY & STORYTELLING ==================== -->
     <section id="community" class="section section-tinted" aria-labelledby="community-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="eyebrow">Beyond the Terminal</p>
             <h2 id="community-heading">Technical Storytelling &amp; Community</h2>
@@ -469,23 +519,41 @@
         </div>
 
         <div class="community-grid">
-          <article class="card">
+          <article class="card reveal">
             <h3>GDG DevFest Hyderabad 2026</h3>
             <p class="card-desc">Active participant in Hyderabad's Google Developer Group community — sharing technical takeaways on DevOps, Cloud, and Applied AI.</p>
             <a href="https://devfest.gdghyd.in/divya-sree-mandru" class="text-link" target="_blank" rel="noopener noreferrer">View DevFest Profile</a>
           </article>
 
-          <article class="card">
+          <article class="card reveal">
             <h3>Visual Technical Carousels</h3>
             <p class="card-desc">Publish clear, approachable breakdowns of agent architectures (JORO 6-step loop, Gemex 24&rarr;7 refactor) and cloud career lessons on LinkedIn (1,165+ followers, posts reaching 30k–60k impressions).</p>
             <a href="https://www.linkedin.com/in/divyasreemandru/" class="text-link" target="_blank" rel="noopener noreferrer">Read LinkedIn Posts</a>
           </article>
 
-          <article class="card">
+          <article class="card reveal">
             <h3>Creator &amp; Storytelling Roots</h3>
             <p class="card-desc">YouTube creator (1,000+ subscribers) and creative writer (30,000+ reads, 1,800+ votes) — bringing clear, empathetic communication to executive customer updates and mentoring.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== ANTIGRAVITY-STYLE FLOATING WORDMARK ==================== -->
+    <section class="wordmark-section" id="wordmark-section" aria-label="Divya Sree Mandru signature">
+      <div class="container wordmark-inner">
+        <p class="eyebrow">Zero-Gravity Craft &middot; Hover or Scroll</p>
+        <p class="wordmark-display" id="wordmark-display">
+          <span class="sr-only">Divya Mandru</span>
+          <span class="wm-word" aria-hidden="true">
+            <span class="wm-char" data-lift="0">D</span><span class="wm-char" data-lift="0">I</span><span class="wm-char" data-lift="0">V</span><span class="wm-char wm-float" data-lift="1" data-rot="-6">Y</span><span class="wm-char wm-float" data-lift="1.3" data-rot="7">A</span>
+          </span>
+          <span class="wm-space" aria-hidden="true">&nbsp;</span>
+          <span class="wm-word" aria-hidden="true">
+            <span class="wm-char" data-lift="0">M</span><span class="wm-char" data-lift="0">A</span><span class="wm-char" data-lift="0">N</span><span class="wm-char" data-lift="0">D</span><span class="wm-char wm-float wm-accent" data-lift="1.65" data-rot="-9">R</span><span class="wm-char wm-float wm-accent" data-lift="2.1" data-rot="11">U</span>
+          </span>
+        </p>
+        <p class="wordmark-caption">Cloud AI/ML SME &middot; Associate Cloud Engineer &middot; Generative AI Leader</p>
       </div>
     </section>
   </main>
@@ -495,7 +563,7 @@
     <div class="container footer-inner">
       <div>
         <h2>Let's connect on Google Cloud &amp; AI/ML</h2>
-        <p class="footer-sub">Open to conversations around Cloud AI/ML Engineering, Technical Solutions Engineering, and Agentic AI.</p>
+        <p class="footer-sub">Open to conversations around Customer Engineering, Cloud AI/ML Engineering, Technical Solutions Engineering, and Agentic AI.</p>
       </div>
       <div class="footer-actions">
         <button type="button" id="copy-email-btn" class="btn btn-primary" data-email="mandrudivyasree@gmail.com">Copy mandrudivyasree@gmail.com</button>
