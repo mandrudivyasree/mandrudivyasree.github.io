@@ -1,31 +1,323 @@
 (() => {
   'use strict';
 
-  /* ==================== THEME TOGGLE ==================== */
+  /* ==================== THEME & MOTION CONTROLS ==================== */
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
+  const motionBtn = document.getElementById('motion-toggle');
   const savedTheme = localStorage.getItem('dsm-theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const sysReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let motionPaused = sysReducedMotion || localStorage.getItem('dsm-motion') === 'reduced';
 
   function applyTheme(theme) {
     if (theme === 'dark') {
       root.setAttribute('data-theme', 'dark');
       themeBtn.setAttribute('aria-pressed', 'true');
-      themeBtn.setAttribute('aria-label', 'Switch to light theme');
     } else {
       root.removeAttribute('data-theme');
       themeBtn.setAttribute('aria-pressed', 'false');
-      themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+    }
+  }
+
+  function applyMotion(paused) {
+    motionPaused = paused;
+    if (paused) {
+      root.setAttribute('data-motion', 'reduced');
+      motionBtn.setAttribute('aria-pressed', 'true');
+    } else {
+      root.removeAttribute('data-motion');
+      motionBtn.setAttribute('aria-pressed', 'false');
     }
   }
 
   applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+  applyMotion(motionPaused);
 
   themeBtn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     applyTheme(next);
     localStorage.setItem('dsm-theme', next);
+    if (motionPaused) {
+      drawMoleculesStatic();
+    }
   });
+
+  motionBtn.addEventListener('click', () => {
+    const next = !motionPaused;
+    applyMotion(next);
+    localStorage.setItem('dsm-motion', next ? 'reduced' : 'active');
+    if (!next) {
+      requestAnimationFrame(animateMolecules);
+      requestAnimationFrame(animateOrbit);
+      updateScrollChoreography();
+    } else {
+      drawMoleculesStatic();
+    }
+  });
+
+  /* ==================== CURSOR-REPELLED MOLECULE CANVAS ==================== */
+  const canvas = document.getElementById('molecule-canvas');
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const pointer = { x: -9999, y: -9999, active: false };
+  const MOLECULE_COUNT = 38;
+  const REPEL_RADIUS = 155;
+  const LINK_RADIUS = 130;
+
+  const paletteLight = ['#1a73e8', '#0f9d58', '#00acc1', '#f59e0b', '#64748b'];
+  const paletteDark = ['#60a5fa', '#34d399', '#22d3ee', '#fbbf24', '#94a3b8'];
+
+  const molecules = [];
+
+  function initMolecules() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (molecules.length === 0) {
+      for (let i = 0; i < MOLECULE_COUNT; i += 1) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        molecules.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: 2.6 + Math.random() * 3.8,
+          ring: i % 4 === 0,
+          colorIdx: i % paletteLight.length,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+  }
+
+  function renderMolecules(tickPhysics) {
+    ctx.clearRect(0, 0, width, height);
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const colors = isDark ? paletteDark : paletteLight;
+    const bondColor = isDark ? 'rgba(148, 163, 184, ' : 'rgba(71, 85, 105, ';
+
+    if (tickPhysics) {
+      const now = performance.now() * 0.001;
+      for (let i = 0; i < molecules.length; i += 1) {
+        const m = molecules[i];
+        // Gentle weightless drift
+        m.vx += Math.cos(now * 0.5 + m.phase) * 0.004;
+        m.vy += Math.sin(now * 0.45 + m.phase) * 0.004;
+
+        // Cursor repulsion with springy push
+        if (pointer.active) {
+          const dx = m.x - pointer.x;
+          const dy = m.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0.1 && dist < REPEL_RADIUS) {
+            const force = ((REPEL_RADIUS - dist) / REPEL_RADIUS) ** 2 * 1.45;
+            m.vx += (dx / dist) * force;
+            m.vy += (dy / dist) * force;
+          }
+        }
+
+        // Velocity damping (weightless zero-G glide)
+        m.vx *= 0.965;
+        m.vy *= 0.965;
+        m.x += m.vx;
+        m.y += m.vy;
+
+        // Soft wrap around viewport
+        if (m.x < -20) m.x = width + 20;
+        if (m.x > width + 20) m.x = -20;
+        if (m.y < -20) m.y = height + 20;
+        if (m.y > height + 20) m.y = -20;
+      }
+    }
+
+    // Draw subtle molecular bonds between close nodes
+    for (let i = 0; i < molecules.length; i += 1) {
+      for (let j = i + 1; j < molecules.length; j += 1) {
+        const a = molecules[i];
+        const b = molecules[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < LINK_RADIUS) {
+          const alpha = (1 - dist / LINK_RADIUS) * (isDark ? 0.16 : 0.12);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `${bondColor}${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw molecules (solid atoms + occasional orbital ring)
+    for (let i = 0; i < molecules.length; i += 1) {
+      const m = molecules[i];
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = colors[m.colorIdx];
+      ctx.globalAlpha = isDark ? 0.48 : 0.36;
+      ctx.fill();
+
+      if (m.ring) {
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r + 4.5, 0, Math.PI * 2);
+        ctx.strokeStyle = colors[m.colorIdx];
+        ctx.globalAlpha = isDark ? 0.25 : 0.2;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawMoleculesStatic() {
+    renderMolecules(false);
+  }
+
+  function animateMolecules() {
+    if (motionPaused) return;
+    renderMolecules(true);
+    requestAnimationFrame(animateMolecules);
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+    updateOrbitPointer(e.clientX, e.clientY);
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', () => {
+    pointer.active = false;
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    initMolecules();
+    if (motionPaused) drawMoleculesStatic();
+  }, { passive: true });
+
+  initMolecules();
+  if (motionPaused) {
+    drawMoleculesStatic();
+  } else {
+    requestAnimationFrame(animateMolecules);
+  }
+
+  /* ==================== HERO ORBIT POINTER & FLOAT PHYSICS ==================== */
+  const orbitStage = document.getElementById('orbit-stage');
+  const orbitNodes = Array.from(document.querySelectorAll('.orbit-node'));
+  const orbitRings = Array.from(document.querySelectorAll('.orbit-ring'));
+  let orbitTargetX = 0;
+  let orbitTargetY = 0;
+
+  function updateOrbitPointer(cx, cy) {
+    if (motionPaused || !orbitStage) return;
+    const rect = orbitStage.getBoundingClientRect();
+    const nx = ((cx - (rect.left + rect.width / 2)) / Math.max(window.innerWidth, 1)) * 2;
+    const ny = ((cy - (rect.top + rect.height / 2)) / Math.max(window.innerHeight, 1)) * 2;
+    orbitTargetX = Math.max(-1, Math.min(1, nx));
+    orbitTargetY = Math.max(-1, Math.min(1, ny));
+  }
+
+  function animateOrbit() {
+    if (motionPaused || !orbitStage) return;
+    const t = performance.now() * 0.0012;
+    const scrollY = window.scrollY || 0;
+
+    orbitRings.forEach((ring, idx) => {
+      const dir = idx % 2 === 0 ? 1 : -1;
+      const angle = (t * 8 + scrollY * 0.12) * dir;
+      ring.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+    });
+
+    orbitNodes.forEach((node, idx) => {
+      const speed = parseFloat(node.dataset.floatSpeed || '1');
+      const bobY = Math.sin(t * speed + idx * 1.4) * 7;
+      const bobX = Math.cos(t * speed * 0.7 + idx * 1.1) * 5;
+      const repelX = -orbitTargetX * (14 + idx * 3);
+      const repelY = -orbitTargetY * (12 + idx * 2.5);
+      node.style.transform = `translate3d(${(bobX + repelX).toFixed(1)}px, ${(bobY + repelY).toFixed(1)}px, 0)`;
+    });
+    requestAnimationFrame(animateOrbit);
+  }
+  if (!motionPaused) {
+    requestAnimationFrame(animateOrbit);
+  }
+
+  /* ==================== SCROLL CHOREOGRAPHY & FLOATING WORDMARK ==================== */
+  const scrollBar = document.getElementById('scroll-progress');
+  const kineticBand = document.getElementById('kinetic-band');
+  const kineticPills = Array.from(document.querySelectorAll('.kinetic-pill'));
+  const wordmarkSection = document.getElementById('wordmark-section');
+  const floatChars = Array.from(document.querySelectorAll('.wm-float'));
+
+  function updateScrollChoreography() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+    if (scrollBar) {
+      scrollBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (motionPaused) return;
+
+    // 1. Scroll-driven workflow pill illumination
+    if (kineticBand && kineticPills.length > 0) {
+      const rect = kineticBand.getBoundingClientRect();
+      const bandProgress = 1 - Math.min(1, Math.max(0, (rect.top - window.innerHeight * 0.15) / (window.innerHeight * 0.7)));
+      const activeIdx = Math.min(kineticPills.length - 1, Math.floor(bandProgress * kineticPills.length));
+      kineticPills.forEach((pill, idx) => {
+        pill.classList.toggle('is-lit', bandProgress > 0.08 && idx <= activeIdx);
+      });
+    }
+
+    // 2. Antigravity-style floating letters ("YA" and "RU" float upward as you scroll into the wordmark!)
+    if (wordmarkSection && floatChars.length > 0) {
+      const rect = wordmarkSection.getBoundingClientRect();
+      // 0 when section enters viewport bottom → 1 when centered/scrolled past
+      const raw = (window.innerHeight - rect.top) / (window.innerHeight * 0.85);
+      const liftProgress = Math.min(1, Math.max(0, raw));
+      // Smooth ease-out curve
+      const eased = 1 - Math.pow(1 - liftProgress, 3);
+
+      floatChars.forEach((ch) => {
+        const mult = parseFloat(ch.dataset.lift || '1');
+        const rot = parseFloat(ch.dataset.rot || '0');
+        const ty = -(eased * 22 * mult);
+        const deg = eased * rot;
+        ch.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(2)}deg)`;
+      });
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollChoreography, { passive: true });
+  updateScrollChoreography();
+
+  /* ==================== INTERSECTION REVEALS ==================== */
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && !motionPaused) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
 
   /* ==================== PROJECT FILTERS ==================== */
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
@@ -47,7 +339,10 @@
         const cats = (card.dataset.category || '').split(/\s+/);
         const show = filter === 'all' || cats.includes(filter);
         card.hidden = !show;
-        if (show) visibleCount += 1;
+        if (show) {
+          card.classList.add('is-visible');
+          visibleCount += 1;
+        }
       });
 
       filterStatus.textContent = `Showing ${visibleCount} project${visibleCount === 1 ? '' : 's'}.`;
@@ -66,7 +361,7 @@
     const state = simState.value;
     const msg = simMsg.value;
     let badge = '';
-    let traces = [];
+    const traces = [];
     let reply = '';
     let silent = false;
 
@@ -78,7 +373,7 @@
           : 'Time check: Saturday 3:00 PM IST (weekend) → Case A.'
       );
       if (msg === 'ping') {
-        traces.push('Intent: Short greeting/check-in with no question yet → invite sender to leave details (skip premature "I\'ll pass it along").');
+        traces.push('Intent: Short greeting/check-in with no question yet → invite sender to leave details.');
         reply = 'Hey Alex! Divya is currently out of office (shift starts at 2:30 PM IST). Feel free to leave your message here, and I\'ll pass it along to her!';
       } else if (msg === 'congrats') {
         traces.push('Intent: Celebration/congratulations → warm response, no meeting scheduling prompt.');
@@ -160,7 +455,7 @@
         '[FastAPI Action Engine] → Decide → Act (Live / Safe Simulation) → Verify',
       highlights: [
         'Moves beyond passive alert dashboards to proactive, explainable incident investigation and remediation.',
-        'Separates real Google Cloud Monitoring telemetry from controlled recovery simulations (e.g., checkout-api misconfiguration tests) so unsafe actions never touch production infrastructure.',
+        'Separates real Google Cloud Monitoring telemetry from controlled recovery simulations so unsafe actions never touch production infrastructure.',
         'Outputs clear operator explanations detailing what failed, why it failed, and how the verification step confirmed recovery.'
       ],
       links: [
@@ -294,11 +589,9 @@
   });
 
   dialogClose.addEventListener('click', () => dialog.close());
-
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });
-
   dialog.addEventListener('close', () => {
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
